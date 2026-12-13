@@ -43,6 +43,15 @@ fails(function() wb:sheet("Nope") end, "no sheet named")
 fails(function() wb:sheet(9) end, "out of range")
 fails(function() xlsx.open("/nonexistent.xlsx") end, "cannot open")
 fails(function() xlsx.load("not a zip") end, "cannot read workbook")
+-- missing / nil arguments must raise Lua errors, never abort the process
+fails(function() xlsx.open() end, "bad argument")
+fails(function() xlsx.open(nil) end, "bad argument")
+fails(function() xlsx.load() end, "bad argument")
+fails(function() wb:sheet() end, "sheet must be a name or index")
+fails(function() wb:sheet(nil) end, "sheet must be a name or index")
+fails(function() wb:table() end, "bad argument")
+fails(function() xlsx.colname() end, "bad argument")
+fails(function() xlsx.parseref() end, "bad argument")
 
 -- raw access: data[row][col], absolute from A1 -----------------------------
 local s = wb:sheet("People")

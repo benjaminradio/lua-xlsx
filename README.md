@@ -97,6 +97,13 @@ data:range(3, 2, 20, 6)
 Empty cells are `nil`; use `#row` for a row's width and never rely on `ipairs`
 to stop at the last cell of a row.
 
+**Reference notation.** A string is tried as A1 first; it is R1C1 only in the full
+`R<row>C<col>` form (`"R7C2"`). Short forms that are valid in both notations are
+always A1, so `"R10"` and `"C10"` are the cells in column R / row 10 and column C /
+row 10, not "all of row 10" / "all of column 10". Whole-row and whole-column
+references (`"3:5"`, `"B:D"`, `"R3:R5"`) are not supported; use `nrows`, `ncols`,
+`dimension` and explicit ranges (`data:range(r1, c1, r2, c2)`) instead.
+
 ### Headers
 
 `headers` is `true` (the first row of the window holds the names and is removed
