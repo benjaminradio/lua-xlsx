@@ -28,4 +28,6 @@ opt-level = 3
 lto = true
 codegen-units = 1
 strip = true
-panic = "abort"
+# Do not set panic = "abort": Lua errors raised from Rust callbacks (and mlua's
+# panic-to-error conversion) must be able to unwind through this module, or any
+# error aborts the host process on Lua builds that raise errors as C++ exceptions.
